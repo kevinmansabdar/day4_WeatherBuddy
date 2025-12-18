@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather Buddy — Day 4</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Weather Buddy</h1>
+        <p class="sub">Day 4 — Fetch API • Async/Await • Error Handling • localStorage</p>
+      </header>
+
+      <section class="card">
+        <form id="form" class="row" autocomplete="off">
+          <label class="sr-only" for="city">City</label>
+          <input
+            id="city"
+            name="city"
+            type="text"
+            placeholder="Type a city (ex: Ames, Chicago, Hyderabad)"
+            spellcheck="false"
+            required
+          />
+          <button id="searchBtn" type="submit">Search</button>
+        </form>
+
+        <div class="row row-space">
+          <div class="toggle">
+            <span class="muted">Units:</span>
+            <button id="unitBtn" type="button" class="pill" aria-pressed="false">
+              °C
+            </button>
+          </div>
+
+          <div class="status">
+            <span id="statusText" class="muted">Ready.</span>
+          </div>
+        </div>
+
+        <div id="error" class="error" role="alert" hidden></div>
+
+        <div id="result" class="result" hidden>
+          <div class="result-top">
+            <div>
+              <h2 id="place">—</h2>
+              <p id="time" class="muted">—</p>
+            </div>
+            <div class="badge" id="badge">—</div>
+          </div>
+
+          <div class="grid">
+            <div class="stat">
+              <div class="label">Temperature</div>
+              <div class="value" id="temp">—</div>
+            </div>
+            <div class="stat">
+              <div class="label">Feels Like</div>
+              <div class="value" id="feels">—</div>
+            </div>
+            <div class="stat">
+              <div class="label">Wind</div>
+              <div class="value" id="wind">—</div>
+            </div>
+            <div class="stat">
+              <div class="label">Precipitation</div>
+              <div class="value" id="rain">—</div>
+            </div>
+          </div>
+
+          <p class="note muted">
+            Data from Open-Meteo (no API key needed).
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row row-space">
+          <h3>Recent Searches</h3>
+          <button id="clearBtn" class="link" type="button">Clear</button>
+        </div>
+        <div id="recent" class="chips muted">No recent searches yet.</div>
+      </section>
+
+      <footer class="footer muted">
+        Built for GenAI Challenge — Day 4
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
